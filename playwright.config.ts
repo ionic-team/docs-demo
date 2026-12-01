@@ -25,9 +25,9 @@ export default defineConfig({
     },
   ],
   webServer: {
-    // A production build, which is what gets deployed. The dev server only keeps running in watch mode,
-    // and in watch mode a failed build keeps serving the previous one, so build once first to fail on errors.
-    command: `npm run build && npx stencil build --watch --serve --no-open --port ${port}`,
+    // A production build, which is what gets deployed. It's served as static files rather than with Stencil's
+    // dev server, which reloads the page when its watch build finishes. -s sends every route to index.html.
+    command: `npm run build && serve www -s -l ${port} --no-clipboard`,
     url: baseURL,
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,

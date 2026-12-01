@@ -42,6 +42,7 @@
     "jest-cli": "^30.0.0",
     "jest-stencil-runner": "^0.0.20",
     "prettier": "^3.10.1",
+    "serve": "^14.2.8",
     "typescript": "^6.0.3"
   }
 }
