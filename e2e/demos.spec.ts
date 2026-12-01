@@ -10,7 +10,7 @@ test.describe('Demos', () => {
       await page.goto(demo.path);
 
       await expect(visibleTitle(page)).toHaveText(demo.title);
-      await expect(page.locator('html')).toHaveClass(isIos() ? /\bios\b/ : /\bmd\b/);
+      await expect(page.locator('html')).toContainClass(isIos() ? 'ios' : 'md');
       // Each demo renders inside ion-content, so check that it isn't an empty page.
       await expect(page.locator('ion-content').filter({ visible: true }).first().locator(':scope > *')).not.toHaveCount(
         0,
