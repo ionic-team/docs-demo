@@ -17,9 +17,8 @@
     "prettier": "prettier \"**/*.{ts,tsx}\" \"*.{js,mjs,cjs,mts}\"",
     "typecheck:e2e": "tsc -p tsconfig.e2e.json",
     "test": "npm run test:unit && npm run test:e2e",
-    "test:unit": "jest",
-    "test:unit:watch": "jest --watch",
-    "test:coverage": "jest --coverage",
+    "test:unit": "vitest run",
+    "test:unit:watch": "vitest",
     "test:e2e": "playwright test"
   },
   "prettier": "@ionic/prettier-config",
@@ -34,15 +33,13 @@
     "@ionic/prettier-config": "^4.0.0",
     "@playwright/test": "^1.65.1",
     "@stencil/core": "^4.44.0",
-    "@types/jest": "^30.0.0",
+    "@stencil/vitest": "^1.16.2",
     "@types/node": "^26.6.11",
     "eslint": "^10.8.1",
     "globals": "^17.15.0",
-    "jest": "^30.4.0",
-    "jest-cli": "^30.0.0",
-    "jest-stencil-runner": "^0.0.20",
     "prettier": "^3.10.1",
     "serve": "^14.2.8",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
   }
 }

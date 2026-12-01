@@ -20,7 +20,7 @@ module.exports = defineConfig([
   {
     files: ['src/**/*.{ts,tsx}'],
     languageOptions: {
-      globals: { ...globals.browser, ...globals.jest },
+      globals: globals.browser,
     },
     rules: {
       // Stencil calls render() and the event handlers, so their return types add nothing. Ionic's own

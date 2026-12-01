@@ -11,7 +11,6 @@
     "moduleResolution": "bundler",
     "module": "esnext",
     "target": "es2022",
-    "types": ["jest", "jest-stencil-runner"],
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "jsx": "react",
