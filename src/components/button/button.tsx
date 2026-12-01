@@ -2,7 +2,7 @@ import { Component, h } from '@stencil/core';
 
 @Component({
   tag: 'component-button',
-  styleUrl: 'button.css'
+  styleUrl: 'button.css',
 })
 export class Button {
   render() {
@@ -19,20 +19,20 @@ export class Button {
       <ion-content fullscreen={true}>
         <section>
           <ion-list-header>
-            <ion-label>
-              Small Size
-            </ion-label>
+            <ion-label>Small Size</ion-label>
           </ion-list-header>
           <ion-button size="small">Default</ion-button>
-          <ion-button size="small" color="secondary">Secondary</ion-button>
-          <ion-button size="small" color="tertiary">Tertiary</ion-button>
+          <ion-button size="small" color="secondary">
+            Secondary
+          </ion-button>
+          <ion-button size="small" color="tertiary">
+            Tertiary
+          </ion-button>
         </section>
 
         <section>
           <ion-list-header>
-            <ion-label>
-              Default Size
-            </ion-label>
+            <ion-label>Default Size</ion-label>
           </ion-list-header>
           <ion-button color="success">Success</ion-button>
           <ion-button color="warning">Warning</ion-button>
@@ -41,33 +41,37 @@ export class Button {
 
         <section>
           <ion-list-header>
-            <ion-label>
-              Large Size
-            </ion-label>
+            <ion-label>Large Size</ion-label>
           </ion-list-header>
-          <ion-button size="large" color="light">Light</ion-button>
-          <ion-button size="large" color="medium">Medium</ion-button>
-          <ion-button size="large" color="dark">Dark</ion-button>
+          <ion-button size="large" color="light">
+            Light
+          </ion-button>
+          <ion-button size="large" color="medium">
+            Medium
+          </ion-button>
+          <ion-button size="large" color="dark">
+            Dark
+          </ion-button>
         </section>
 
         <section>
           <ion-list-header>
-            <ion-label>
-              Block Width
-            </ion-label>
+            <ion-label>Block Width</ion-label>
           </ion-list-header>
-          <ion-button class="ion-text-wrap" expand="block">A block button</ion-button>
+          <ion-button class="ion-text-wrap" expand="block">
+            A block button
+          </ion-button>
         </section>
 
         <section>
           <ion-list-header>
-            <ion-label>
-              Full Width
-            </ion-label>
+            <ion-label>Full Width</ion-label>
           </ion-list-header>
-          <ion-button class="ion-text-wrap" expand="full" color="secondary">A full-width button</ion-button>
+          <ion-button class="ion-text-wrap" expand="full" color="secondary">
+            A full-width button
+          </ion-button>
         </section>
-      </ion-content>
+      </ion-content>,
     ];
   }
 }

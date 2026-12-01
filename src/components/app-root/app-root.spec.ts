@@ -1,4 +1,5 @@
 import { newSpecPage } from 'jest-stencil-runner';
+
 import { AppRoot } from './app-root';
 
 describe('app-root', () => {

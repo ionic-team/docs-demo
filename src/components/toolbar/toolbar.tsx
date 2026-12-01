@@ -1,10 +1,9 @@
-import { Component, h, State } from '@stencil/core';
-
 import { getMode } from '@ionic/core';
+import { Component, h, State } from '@stencil/core';
 
 @Component({
   tag: 'component-toolbar',
-  styleUrl: 'toolbar.css'
+  styleUrl: 'toolbar.css',
 })
 export class Toolbar {
   @State() showSearchbar = false;
@@ -41,7 +40,7 @@ export class Toolbar {
     } else if (this.showSearchbar) {
       return (
         <ion-toolbar>
-          <ion-searchbar showCancelButton="always" onIonCancel={() => this.showSearchbar = false}></ion-searchbar>
+          <ion-searchbar showCancelButton="always" onIonCancel={() => (this.showSearchbar = false)}></ion-searchbar>
         </ion-toolbar>
       );
     } else {
@@ -52,7 +51,7 @@ export class Toolbar {
           </ion-buttons>
           <ion-title size="large">Toolbar</ion-title>
           <ion-buttons slot="end">
-            <ion-button onClick={() => this.showSearchbar = true}>
+            <ion-button onClick={() => (this.showSearchbar = true)}>
               <ion-icon slot="icon-only" name="search-sharp"></ion-icon>
             </ion-button>
           </ion-buttons>
@@ -66,15 +65,15 @@ export class Toolbar {
 
     return [
       <ion-header translucent={true}>
-        { this.renderMainToolbar() }
-        { !ios &&
+        {this.renderMainToolbar()}
+        {!ios && (
           <ion-toolbar>
             <ion-segment value="all">
               <ion-segment-button value="all">All</ion-segment-button>
               <ion-segment-button value="favorites">Favorites</ion-segment-button>
             </ion-segment>
           </ion-toolbar>
-        }
+        )}
       </ion-header>,
 
       <ion-content>
@@ -101,16 +100,13 @@ export class Toolbar {
         <ion-header>
           <ion-toolbar>
             <ion-buttons slot="primary">
-              <ion-button>
-                Edit
-              </ion-button>
+              <ion-button>Edit</ion-button>
             </ion-buttons>
             <ion-buttons slot="end">
               <ion-button>
                 <ion-icon slot="icon-only" ios="add-outline" md="add-sharp"></ion-icon>
               </ion-button>
             </ion-buttons>
-
 
             <ion-title>Page title</ion-title>
           </ion-toolbar>
@@ -119,7 +115,7 @@ export class Toolbar {
         <ion-header>
           <ion-toolbar>
             <ion-buttons slot="start">
-              <ion-back-button defaultHref="#" text={ ios ? 'February' : ''}></ion-back-button>
+              <ion-back-button defaultHref="#" text={ios ? 'February' : ''}></ion-back-button>
             </ion-buttons>
             <ion-buttons slot="end">
               <ion-button>
@@ -155,14 +151,10 @@ export class Toolbar {
         <ion-header>
           <ion-toolbar>
             <ion-buttons slot="primary">
-              <ion-button>
-                Reset
-              </ion-button>
+              <ion-button>Reset</ion-button>
             </ion-buttons>
             <ion-buttons slot="end">
-              <ion-button>
-                Done
-              </ion-button>
+              <ion-button>Done</ion-button>
             </ion-buttons>
 
             <ion-title>Page title</ion-title>
@@ -172,7 +164,7 @@ export class Toolbar {
         <ion-header>
           <ion-toolbar>
             <ion-buttons slot="start">
-              <ion-back-button defaultHref="#" text={ ios ? 'Notes' : ''}></ion-back-button>
+              <ion-back-button defaultHref="#" text={ios ? 'Notes' : ''}></ion-back-button>
             </ion-buttons>
 
             <ion-buttons slot="end">
@@ -215,24 +207,21 @@ export class Toolbar {
           <ion-toolbar>
             <ion-title>Page title</ion-title>
 
-            <ion-progress-bar value={.4}></ion-progress-bar>
+            <ion-progress-bar value={0.4}></ion-progress-bar>
           </ion-toolbar>
         </ion-header>
-
       </ion-content>,
 
       <ion-footer>
         <ion-toolbar>
-          <ion-title>
-            Click Button to Toggle Text
-          </ion-title>
+          <ion-title>Click Button to Toggle Text</ion-title>
           <ion-buttons slot="end">
             <ion-button id="changeText" onClick={() => this.toggleText()}>
               <ion-icon slot="start" name="refresh"></ion-icon>
             </ion-button>
           </ion-buttons>
         </ion-toolbar>
-      </ion-footer>
+      </ion-footer>,
     ];
   }
 }

@@ -2,7 +2,7 @@ import { Component, h } from '@stencil/core';
 
 @Component({
   tag: 'component-card',
-  styleUrl: 'card.css'
+  styleUrl: 'card.css',
 })
 export class Card {
   render() {
@@ -52,7 +52,7 @@ export class Card {
             <ion-list>
               <ion-item>
                 <ion-thumbnail slot="start">
-                  <img src="/assets/logo-sworkit.png"/>
+                  <img src="/assets/logo-sworkit.png" />
                 </ion-thumbnail>
                 <ion-label>
                   <h3>Sworkit</h3>
@@ -61,7 +61,7 @@ export class Card {
               </ion-item>
               <ion-item>
                 <ion-thumbnail slot="start">
-                  <img src="/assets/logo-untappd.png"/>
+                  <img src="/assets/logo-untappd.png" />
                 </ion-thumbnail>
                 <ion-label>
                   <h3>Untappd</h3>
@@ -70,7 +70,7 @@ export class Card {
               </ion-item>
               <ion-item>
                 <ion-thumbnail slot="start">
-                  <img src="/assets/logo-shipt.png"/>
+                  <img src="/assets/logo-shipt.png" />
                 </ion-thumbnail>
                 <ion-label>
                   <h3>Shipt</h3>
@@ -79,7 +79,7 @@ export class Card {
               </ion-item>
               <ion-item lines="none">
                 <ion-thumbnail slot="start">
-                  <img src="/assets/logo-amtrak.png"/>
+                  <img src="/assets/logo-amtrak.png" />
                 </ion-thumbnail>
                 <ion-label>
                   <h3>Amtrak</h3>
@@ -91,12 +91,12 @@ export class Card {
         </ion-card>
 
         <ion-card class="coworker-card">
-          <img src="/assets/card-coworker-header.png" class="header-img"/>
+          <img src="/assets/card-coworker-header.png" class="header-img" />
           <ion-card-content>
             <ion-list lines="none">
               <ion-item>
                 <ion-avatar slot="start">
-                  <img src="/assets/card-coworker-avatar.png"/>
+                  <img src="/assets/card-coworker-avatar.png" />
                 </ion-avatar>
                 <ion-label>
                   <h1>John Parks</h1>
@@ -130,13 +130,13 @@ export class Card {
 
         <ion-card class="music-card">
           <ion-card-header>
-            <img src="/assets/card-album.png"/>
+            <img src="/assets/card-album.png" />
           </ion-card-header>
           <ion-card-content text-center>
             <h2>29 #Strafford APTS</h2>
             <p>Bon Iver — 22, A Million</p>
 
-            <ion-progress-bar value={.25}></ion-progress-bar>
+            <ion-progress-bar value={0.25}></ion-progress-bar>
 
             <ion-button color="dark" fill="clear" size="small">
               <ion-icon slot="icon-only" name="shuffle"></ion-icon>
@@ -163,10 +163,11 @@ export class Card {
             <ion-card-title>Madison, WI</ion-card-title>
           </ion-card-header>
           <ion-card-content>
-            Founded in 1829 on an isthmus between Lake Monona and Lake Mendota, Madison was named the capital of the Wisconsin Territory in 1836.
+            Founded in 1829 on an isthmus between Lake Monona and Lake Mendota, Madison was named the capital of the
+            Wisconsin Territory in 1836.
           </ion-card-content>
         </ion-card>
-      </ion-content>
+      </ion-content>,
     ];
   }
 }

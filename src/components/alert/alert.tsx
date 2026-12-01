@@ -1,20 +1,19 @@
-import { Component, h } from '@stencil/core';
-
 import { alertController } from '@ionic/core';
+import { Component, h } from '@stencil/core';
 
 @Component({
   tag: 'component-alert',
-  styleUrl: 'alert.css'
+  styleUrl: 'alert.css',
 })
 export class Alert {
   open = async () => {
     const alert = await alertController.create({
       header: 'Use this lightsaber?',
       message: 'Do you agree to use this lightsaber to do good across the galaxy?',
-      buttons: ['Disagree', 'Agree']
+      buttons: ['Disagree', 'Agree'],
     });
     await alert.present();
-  }
+  };
 
   render() {
     const description = `The <b>Alert</b> is a dialog that presents users with information
@@ -36,9 +35,11 @@ export class Alert {
         <component-details description={description} url={url}></component-details>
 
         <div class="ion-padding-start ion-padding-end">
-          <ion-button expand="block" onClick={this.open}>Open Alert</ion-button>
+          <ion-button expand="block" onClick={this.open}>
+            Open Alert
+          </ion-button>
         </div>
-      </ion-content>
+      </ion-content>,
     ];
   }
 }

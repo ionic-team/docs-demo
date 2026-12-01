@@ -2,7 +2,7 @@ import { Component, h } from '@stencil/core';
 
 @Component({
   tag: 'component-chip',
-  styleUrl: 'chip.css'
+  styleUrl: 'chip.css',
 })
 export class Chip {
   render() {
@@ -18,9 +18,7 @@ export class Chip {
 
       <ion-content fullscreen={true}>
         <ion-list-header>
-          <ion-label>
-            Basic
-          </ion-label>
+          <ion-label>Basic</ion-label>
         </ion-list-header>
         <div class="ion-padding-horizontal">
           <ion-chip>
@@ -39,9 +37,7 @@ export class Chip {
         </div>
 
         <ion-list-header>
-          <ion-label>
-            Colors
-          </ion-label>
+          <ion-label>Colors</ion-label>
         </ion-list-header>
         <div class="ion-padding-horizontal">
           <ion-chip color="primary">
@@ -65,9 +61,7 @@ export class Chip {
         </div>
 
         <ion-list-header>
-          <ion-label>
-            Outline
-          </ion-label>
+          <ion-label>Outline</ion-label>
         </ion-list-header>
         <div class="ion-padding-horizontal">
           <ion-chip outline color="primary">
@@ -91,9 +85,7 @@ export class Chip {
         </div>
 
         <ion-list-header>
-          <ion-label>
-            Icons
-          </ion-label>
+          <ion-label>Icons</ion-label>
         </ion-list-header>
         <div class="ion-padding-horizontal">
           <ion-chip outline color="primary">
@@ -117,7 +109,7 @@ export class Chip {
             <ion-icon name="close-circle"></ion-icon>
           </ion-chip>
         </div>
-      </ion-content>
+      </ion-content>,
     ];
   }
 }

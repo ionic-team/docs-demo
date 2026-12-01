@@ -1,16 +1,17 @@
 import { Component, h } from '@stencil/core';
+
 import { getComponents } from '../../utils/component-utils';
 
 @Component({
   tag: 'app-home',
-  styleUrl: 'app-home.css'
+  styleUrl: 'app-home.css',
 })
 export class AppHome {
   components = getComponents();
 
   toggleDarkMode = () => {
     document.documentElement.classList.toggle('ion-palette-dark');
-  }
+  };
 
   render() {
     return [
@@ -30,14 +31,12 @@ export class AppHome {
         <ion-list class="theme-list" lines="full">
           <ion-item>
             <ion-icon slot="start" icon="moon" class="component-icon component-icon-dark"></ion-icon>
-            <ion-toggle onIonChange={this.toggleDarkMode}>
-              Dark Mode
-            </ion-toggle>
+            <ion-toggle onIonChange={this.toggleDarkMode}>Dark Mode</ion-toggle>
           </ion-item>
         </ion-list>
 
         <ion-list class="home-list">
-          {this.components.map(component => {
+          {this.components.map((component) => {
             const href = component.id === 'tabs' ? '/component/tabs/music' : `/component/${component.id}`;
 
             return (
@@ -48,7 +47,7 @@ export class AppHome {
             );
           })}
         </ion-list>
-      </ion-content>
+      </ion-content>,
     ];
   }
 }

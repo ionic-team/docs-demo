@@ -2,7 +2,7 @@ import { Component, State, h } from '@stencil/core';
 
 @Component({
   tag: 'component-icons',
-  styleUrl: 'icons.css'
+  styleUrl: 'icons.css',
 })
 export class Icons {
   @State() segment = '';
@@ -129,7 +129,7 @@ export class Icons {
         <ion-icon name={`hand-left${segment}`}></ion-icon>
         <ion-icon name={`headset${segment}`}></ion-icon>
         <ion-icon name={`library${segment}`}></ion-icon>
-      </ion-content>
+      </ion-content>,
     ];
   }
 }

@@ -1,17 +1,16 @@
-import { Component, Element, h } from '@stencil/core';
-
 import { menuController } from '@ionic/core';
+import { Component, Element, h } from '@stencil/core';
 
 @Component({
   tag: 'component-menu',
-  styleUrl: 'menu.css'
+  styleUrl: 'menu.css',
 })
 export class Menu {
   @Element() el;
 
   openMenu = async () => {
     menuController.open();
-  }
+  };
 
   render() {
     return [
@@ -53,9 +52,11 @@ export class Menu {
           </ion-toolbar>
         </ion-header>
         <ion-content class="ion-padding">
-          <ion-button expand="block" onClick={this.openMenu}>Open Menu</ion-button>
+          <ion-button expand="block" onClick={this.openMenu}>
+            Open Menu
+          </ion-button>
         </ion-content>
-      </div>
-    ]
+      </div>,
+    ];
   }
 }

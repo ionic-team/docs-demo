@@ -1,9 +1,10 @@
+import type { ModalOptions } from '@ionic/core';
+import { modalController } from '@ionic/core';
 import { Component, Element, h } from '@stencil/core';
-import { modalController, ModalOptions } from '@ionic/core';
 
 @Component({
   tag: 'component-modal',
-  styleUrl: 'modal.css'
+  styleUrl: 'modal.css',
 })
 export class Modal {
   currentModal: HTMLIonModalElement;
@@ -13,28 +14,28 @@ export class Modal {
   openModal = async (opts: Partial<ModalOptions> = {}) => {
     const modal = await modalController.create({
       component: 'component-modal-content',
-      ...opts
+      ...opts,
     });
     modal.present();
     this.currentModal = modal;
-  }
+  };
 
   private openDefaultModal = () => {
     this.openModal();
-  }
+  };
 
   private openSheetModal = () => {
     this.openModal({
       breakpoints: [0, 0.2, 0.5, 1],
-      initialBreakpoint: 0.2
-    })
-  }
+      initialBreakpoint: 0.2,
+    });
+  };
 
   private openCardModal = () => {
     this.openModal({
-      presentingElement: this.el
-    })
-  }
+      presentingElement: this.el,
+    });
+  };
 
   render() {
     const description = `The <b>Modal</b> is a dialog that appears on top of the app's
@@ -57,11 +58,17 @@ export class Modal {
         <component-details description={description} url={url}></component-details>
 
         <div class="ion-padding-start ion-padding-end">
-          <ion-button expand="block" onClick={this.openDefaultModal}>Open Modal</ion-button>
-          <ion-button class="ion-text-wrap" expand="block" onClick={this.openCardModal}>Open Card Modal</ion-button>
-          <ion-button class="ion-text-wrap" expand="block" onClick={this.openSheetModal}>Open Sheet Modal</ion-button>
+          <ion-button expand="block" onClick={this.openDefaultModal}>
+            Open Modal
+          </ion-button>
+          <ion-button class="ion-text-wrap" expand="block" onClick={this.openCardModal}>
+            Open Card Modal
+          </ion-button>
+          <ion-button class="ion-text-wrap" expand="block" onClick={this.openSheetModal}>
+            Open Sheet Modal
+          </ion-button>
         </div>
-      </ion-content>
+      </ion-content>,
     ];
   }
 }

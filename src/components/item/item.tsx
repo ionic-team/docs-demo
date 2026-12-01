@@ -2,7 +2,7 @@ import { Component, h } from '@stencil/core';
 
 @Component({
   tag: 'component-item',
-  styleUrl: 'item.css'
+  styleUrl: 'item.css',
 })
 export class Item {
   render() {
@@ -19,9 +19,7 @@ export class Item {
       <ion-content fullscreen={true}>
         <ion-list>
           <ion-list-header lines="full">
-            <ion-label>
-              Icon Items
-            </ion-label>
+            <ion-label>Icon Items</ion-label>
           </ion-list-header>
 
           <ion-item>
@@ -37,21 +35,19 @@ export class Item {
 
         <ion-list>
           <ion-list-header lines="full">
-            <ion-label>
-              Media Items
-            </ion-label>
+            <ion-label>Media Items</ion-label>
           </ion-list-header>
 
           <ion-item>
             <ion-avatar slot="start">
-              <img src="/assets/avatar.svg"/>
+              <img src="/assets/avatar.svg" />
             </ion-avatar>
             <ion-label>Label</ion-label>
           </ion-item>
 
           <ion-item lines="full">
             <ion-avatar slot="start">
-              <img src="/assets/avatar.svg"/>
+              <img src="/assets/avatar.svg" />
             </ion-avatar>
             <ion-label>Label</ion-label>
           </ion-item>
@@ -59,9 +55,7 @@ export class Item {
 
         <ion-list>
           <ion-list-header>
-            <ion-label>
-              Sliding Items
-            </ion-label>
+            <ion-label>Sliding Items</ion-label>
           </ion-list-header>
 
           <ion-item-sliding>
@@ -74,7 +68,9 @@ export class Item {
             </ion-item-options>
 
             <ion-item-options side="end">
-              <ion-item-option expandable color="danger">Delete</ion-item-option>
+              <ion-item-option expandable color="danger">
+                Delete
+              </ion-item-option>
             </ion-item-options>
           </ion-item-sliding>
 
@@ -99,9 +95,7 @@ export class Item {
 
         <ion-list>
           <ion-list-header>
-            <ion-label>
-              Inputs & Controls
-            </ion-label>
+            <ion-label>Inputs & Controls</ion-label>
           </ion-list-header>
 
           <ion-item-sliding>
@@ -123,7 +117,7 @@ export class Item {
             </ion-item>
           </ion-item-sliding>
         </ion-list>
-      </ion-content>
+      </ion-content>,
     ];
   }
 }

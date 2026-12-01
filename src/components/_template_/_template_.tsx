@@ -2,7 +2,7 @@ import { Component, h } from '@stencil/core';
 
 @Component({
   tag: 'component-_template_',
-  styleUrl: '_template_.css'
+  styleUrl: '_template_.css',
 })
 export class _template_ {
   render() {
@@ -16,8 +16,7 @@ export class _template_ {
         </ion-toolbar>
       </ion-header>,
 
-      <ion-content fullscreen={true}>
-      </ion-content>
+      <ion-content fullscreen={true}></ion-content>,
     ];
   }
 }

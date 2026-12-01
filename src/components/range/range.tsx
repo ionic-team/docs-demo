@@ -2,7 +2,7 @@ import { Component, h } from '@stencil/core';
 
 @Component({
   tag: 'component-range',
-  styleUrl: 'range.css'
+  styleUrl: 'range.css',
 })
 export class Range {
   render() {
@@ -19,9 +19,7 @@ export class Range {
       <ion-content fullscreen={true}>
         <ion-list>
           <ion-list-header>
-            <ion-label>
-              Adjust Display
-            </ion-label>
+            <ion-label>Adjust Display</ion-label>
           </ion-list-header>
 
           <ion-item>
@@ -39,7 +37,14 @@ export class Range {
           </ion-item>
 
           <ion-item>
-            <ion-range aria-label="Brush Size" id="dual-range" dual-knobs pin color="dark" value={{ lower: 33, upper: 60 }}>
+            <ion-range
+              aria-label="Brush Size"
+              id="dual-range"
+              dual-knobs
+              pin
+              color="dark"
+              value={{ lower: 33, upper: 60 }}
+            >
               <ion-icon slot="start" size="small" name="brush"></ion-icon>
               <ion-icon slot="end" name="brush"></ion-icon>
             </ion-range>
@@ -52,7 +57,7 @@ export class Range {
             </ion-range>
           </ion-item>
         </ion-list>
-      </ion-content>
+      </ion-content>,
     ];
   }
 }

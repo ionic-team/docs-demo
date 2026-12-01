@@ -2,7 +2,7 @@ import { Component, h } from '@stencil/core';
 
 @Component({
   tag: 'component-item-group',
-  styleUrl: 'item-group.css'
+  styleUrl: 'item-group.css',
 })
 export class ItemGroup {
   render() {
@@ -24,15 +24,21 @@ export class ItemGroup {
             </ion-item-divider>
 
             <ion-item>
-              <ion-label><b>Abigail</b></ion-label>
+              <ion-label>
+                <b>Abigail</b>
+              </ion-label>
             </ion-item>
 
             <ion-item>
-              <ion-label>Jesse <b>Adams</b></ion-label>
+              <ion-label>
+                Jesse <b>Adams</b>
+              </ion-label>
             </ion-item>
 
             <ion-item>
-              <ion-label><b>Alan</b></ion-label>
+              <ion-label>
+                <b>Alan</b>
+              </ion-label>
             </ion-item>
           </ion-item-group>
 
@@ -42,27 +48,39 @@ export class ItemGroup {
             </ion-item-divider>
 
             <ion-item>
-              <ion-label>James <b>Bach</b></ion-label>
+              <ion-label>
+                James <b>Bach</b>
+              </ion-label>
             </ion-item>
 
             <ion-item>
-              <ion-label>Flora <b>Ball</b></ion-label>
+              <ion-label>
+                Flora <b>Ball</b>
+              </ion-label>
             </ion-item>
 
             <ion-item>
-              <ion-label>London <b>Black</b></ion-label>
+              <ion-label>
+                London <b>Black</b>
+              </ion-label>
             </ion-item>
 
             <ion-item>
-              <ion-label>Alisha <b>Brady</b></ion-label>
+              <ion-label>
+                Alisha <b>Brady</b>
+              </ion-label>
             </ion-item>
 
             <ion-item>
-              <ion-label><b>Brianna</b></ion-label>
+              <ion-label>
+                <b>Brianna</b>
+              </ion-label>
             </ion-item>
 
             <ion-item>
-              <ion-label>Monica <b>Brown</b></ion-label>
+              <ion-label>
+                Monica <b>Brown</b>
+              </ion-label>
             </ion-item>
           </ion-item-group>
 
@@ -72,19 +90,25 @@ export class ItemGroup {
             </ion-item-divider>
 
             <ion-item>
-              <ion-label><b>Carla</b></ion-label>
+              <ion-label>
+                <b>Carla</b>
+              </ion-label>
             </ion-item>
 
             <ion-item>
-              <ion-label>Brian <b>Clark</b></ion-label>
+              <ion-label>
+                Brian <b>Clark</b>
+              </ion-label>
             </ion-item>
 
             <ion-item>
-              <ion-label>Robert <b>Cline</b></ion-label>
+              <ion-label>
+                Robert <b>Cline</b>
+              </ion-label>
             </ion-item>
           </ion-item-group>
         </ion-list>
-      </ion-content>
+      </ion-content>,
     ];
   }
 }

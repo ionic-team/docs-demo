@@ -1,10 +1,9 @@
-import { Component, Element, h } from '@stencil/core';
-
 import { popoverController } from '@ionic/core';
+import { Component, Element, h } from '@stencil/core';
 
 @Component({
   tag: 'component-popover',
-  styleUrl: 'popover.css'
+  styleUrl: 'popover.css',
 })
 export class Popover {
   @Element() el;
@@ -13,10 +12,10 @@ export class Popover {
     const popover = await popoverController.create({
       component: 'popover-example-page',
       event,
-      translucent: true
+      translucent: true,
     });
     return popover.present();
-  }
+  };
 
   render() {
     const description = `The <b>Popover</b> is a dialog that appears on top of the current
@@ -43,9 +42,11 @@ export class Popover {
         <component-details description={description} url={url}></component-details>
 
         <div class="ion-padding-start ion-padding-end">
-          <ion-button class="ion-text-wrap" expand="block" onClick={this.showPopover}>Open Popover</ion-button>
+          <ion-button class="ion-text-wrap" expand="block" onClick={this.showPopover}>
+            Open Popover
+          </ion-button>
         </div>
-      </ion-content>
+      </ion-content>,
     ];
   }
 }

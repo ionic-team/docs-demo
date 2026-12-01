@@ -2,7 +2,7 @@ import { Component, h } from '@stencil/core';
 
 @Component({
   tag: 'component-fab',
-  styleUrl: 'fab.css'
+  styleUrl: 'fab.css',
 })
 export class Fab {
   render() {
@@ -122,7 +122,7 @@ export class Fab {
             </ion-fab-button>
           </ion-fab-list>
         </ion-fab>
-      </ion-content>
+      </ion-content>,
     ];
   }
 }

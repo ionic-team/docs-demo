@@ -2,7 +2,7 @@ import { Component, h } from '@stencil/core';
 
 @Component({
   tag: 'component-tabs-music',
-  styleUrl: 'tabs.css'
+  styleUrl: 'tabs.css',
 })
 export class TabsMusic {
   render() {
@@ -18,7 +18,7 @@ export class TabsMusic {
 
       <ion-content fullscreen class="ion-padding">
         <h1>Music</h1>
-      </ion-content>
+      </ion-content>,
     ];
   }
 }

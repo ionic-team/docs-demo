@@ -1,10 +1,9 @@
-import { Component, Element, h } from '@stencil/core';
-
 import { loadingController } from '@ionic/core';
+import { Component, Element, h } from '@stencil/core';
 
 @Component({
   tag: 'component-loading',
-  styleUrl: 'loading.css'
+  styleUrl: 'loading.css',
 })
 export class Loading {
   @Element() el;
@@ -12,11 +11,11 @@ export class Loading {
   handleButtonClick = async () => {
     const loading = await loadingController.create({
       message: 'Please wait...',
-      duration: 3000
+      duration: 3000,
     });
 
     loading.present();
-  }
+  };
 
   render() {
     const description = `The <b>Loading</b> overlay can be used to indicate activity
@@ -38,9 +37,11 @@ export class Loading {
         <component-details description={description} url={url}></component-details>
 
         <div class="ion-padding-start ion-padding-end">
-          <ion-button expand="block" onClick={this.handleButtonClick}>Open Loading</ion-button>
+          <ion-button expand="block" onClick={this.handleButtonClick}>
+            Open Loading
+          </ion-button>
         </div>
-      </ion-content>
+      </ion-content>,
     ];
   }
 }

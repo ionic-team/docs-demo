@@ -2,7 +2,7 @@ import { Component, h } from '@stencil/core';
 
 @Component({
   tag: 'component-tabs',
-  styleUrl: 'tabs.css'
+  styleUrl: 'tabs.css',
 })
 export class Tabs {
   render() {
@@ -26,7 +26,7 @@ export class Tabs {
             <ion-icon name="game-controller"></ion-icon>
           </ion-tab-button>
         </ion-tab-bar>
-      </ion-tabs>
+      </ion-tabs>,
     ];
   }
 }

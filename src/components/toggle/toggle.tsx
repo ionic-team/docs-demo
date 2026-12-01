@@ -2,7 +2,7 @@ import { Component, h } from '@stencil/core';
 
 @Component({
   tag: 'component-toggle',
-  styleUrl: 'toggle.css'
+  styleUrl: 'toggle.css',
 })
 export class Toggle {
   render() {
@@ -19,42 +19,60 @@ export class Toggle {
       <ion-content fullscreen={true}>
         <ion-list>
           <ion-item>
-            <ion-toggle name="blueberry" checked>Blueberry</ion-toggle>
+            <ion-toggle name="blueberry" checked>
+              Blueberry
+            </ion-toggle>
           </ion-item>
 
           <ion-item>
-            <ion-toggle name="apple" color="secondary" checked>Apple</ion-toggle>
+            <ion-toggle name="apple" color="secondary" checked>
+              Apple
+            </ion-toggle>
           </ion-item>
 
           <ion-item>
-            <ion-toggle name="grape" color="tertiary" checked>Grape</ion-toggle>
+            <ion-toggle name="grape" color="tertiary" checked>
+              Grape
+            </ion-toggle>
           </ion-item>
 
           <ion-item>
-            <ion-toggle name="kiwi" color="success" checked>Kiwi</ion-toggle>
+            <ion-toggle name="kiwi" color="success" checked>
+              Kiwi
+            </ion-toggle>
           </ion-item>
 
           <ion-item>
-            <ion-toggle name="banana" color="warning" checked>Orange</ion-toggle>
+            <ion-toggle name="banana" color="warning" checked>
+              Orange
+            </ion-toggle>
           </ion-item>
 
           <ion-item>
-            <ion-toggle name="cherry" color="danger" checked>Cherry</ion-toggle>
+            <ion-toggle name="cherry" color="danger" checked>
+              Cherry
+            </ion-toggle>
           </ion-item>
 
           <ion-item>
-            <ion-toggle name="banana" color="light" checked>Banana</ion-toggle>
+            <ion-toggle name="banana" color="light" checked>
+              Banana
+            </ion-toggle>
           </ion-item>
 
           <ion-item>
-            <ion-toggle name="cantaloupe" color="medium" checked>Cantaloupe</ion-toggle>
+            <ion-toggle name="cantaloupe" color="medium" checked>
+              Cantaloupe
+            </ion-toggle>
           </ion-item>
 
           <ion-item>
-            <ion-toggle name="blackberry" color="dark" checked>Blackberry</ion-toggle>
+            <ion-toggle name="blackberry" color="dark" checked>
+              Blackberry
+            </ion-toggle>
           </ion-item>
         </ion-list>
-      </ion-content>
+      </ion-content>,
     ];
   }
 }
