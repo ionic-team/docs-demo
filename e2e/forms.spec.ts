@@ -104,7 +104,10 @@ test.describe('Forms', () => {
 
     await tyrion.click();
     await expect(tyrion).toBeChecked();
-    await expect(page.getByRole('checkbox', { name: 'Arya Stark' })).toBeDisabled();
+    const arya = page.getByRole('checkbox', { name: 'Arya Stark' });
+    await expect(arya).toBeDisabled();
+    await arya.click({ force: true });
+    await expect(arya).not.toBeChecked();
   });
 
   test('tapping a radio selects it in its group', async ({ page }) => {
