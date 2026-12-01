@@ -17,7 +17,7 @@
   },
   "packageRules": [
     {
-      "matchPackageNames": ["@ionic/**"],
+      "matchPackageNames": ["@ionic/**", "!@ionic/eslint-config", "!@ionic/prettier-config"],
       "groupName": "ionic"
     },
     {
@@ -31,8 +31,10 @@
     {
       "matchPackageNames": [
         "eslint",
-        "@eslint/**",
-        "@typescript-eslint/**",
+        "@ionic/eslint-config",
+        "@ionic/prettier-config",
+        "globals",
+        "prettier",
         "typescript"
       ],
       "groupName": "dev-tools"
