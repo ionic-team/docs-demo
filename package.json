@@ -11,14 +11,16 @@
     "build": "stencil build",
     "start": "stencil build --dev --watch --serve",
     "generate": "stencil generate",
-    "lint": "npm run eslint && npm run prettier -- --check",
+    "lint": "npm run eslint && npm run typecheck:e2e && npm run prettier -- --check",
     "lint:fix": "npm run eslint -- --fix && npm run prettier -- --write",
     "eslint": "eslint --max-warnings 0",
     "prettier": "prettier \"**/*.{ts,tsx}\" \"*.{js,mjs,cjs,mts}\"",
-    "test": "npm run test:unit",
+    "typecheck:e2e": "tsc -p tsconfig.e2e.json",
+    "test": "npm run test:unit && npm run test:e2e",
     "test:unit": "jest",
     "test:unit:watch": "jest --watch",
-    "test:coverage": "jest --coverage"
+    "test:coverage": "jest --coverage",
+    "test:e2e": "playwright test"
   },
   "prettier": "@ionic/prettier-config",
   "engines": {
@@ -30,8 +32,10 @@
   "devDependencies": {
     "@ionic/eslint-config": "^0.5.0",
     "@ionic/prettier-config": "^4.0.0",
+    "@playwright/test": "^1.65.1",
     "@stencil/core": "^4.44.0",
     "@types/jest": "^30.0.0",
+    "@types/node": "^26.6.11",
     "eslint": "^10.8.1",
     "globals": "^17.15.0",
     "jest": "^30.4.0",
