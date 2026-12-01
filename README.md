@@ -31,17 +31,29 @@ npm run build
 
 ## Linting
 
-The code is checked with [ESLint](https://eslint.org/) and formatted with [Prettier](https://prettier.io/), using Ionic's shared configs. Pull requests must pass `npm run lint`.
+The code is checked with [ESLint](https://eslint.org/) and formatted with [Prettier](https://prettier.io/), using Ionic's shared configs. `npm run lint` also type-checks the Playwright tests, which ESLint and Playwright don't do on their own. Pull requests must pass `npm run lint`.
 
 - Check for issues: `npm run lint`
 - Fix what can be fixed automatically: `npm run lint:fix`
 
-## Unit Tests
+## Tests
 
-To run the unit tests once, run:
+To run the unit tests and the end-to-end tests, run:
 
 ```bash
 npm test
+```
+
+The end-to-end tests use Playwright. Install its browser once before running them:
+
+```bash
+npx playwright install chromium
+```
+
+To run only the unit tests, run:
+
+```bash
+npm run test:unit
 ```
 
 To run the unit tests and watch for file changes during development, run:
@@ -49,3 +61,11 @@ To run the unit tests and watch for file changes during development, run:
 ```bash
 npm run test:unit:watch
 ```
+
+To run only the end-to-end tests, run:
+
+```bash
+npm run test:e2e
+```
+
+Every end-to-end test runs in both Material Design and iOS mode.

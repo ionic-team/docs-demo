@@ -5,7 +5,16 @@ const globals = require('globals');
 
 module.exports = defineConfig([
   {
-    ignores: ['www/**', 'dist/**', '.stencil/**', 'coverage/**', 'src/components.d.ts'],
+    ignores: [
+      'www/**',
+      'dist/**',
+      '.stencil/**',
+      'coverage/**',
+      'src/components.d.ts',
+      'playwright-report/**',
+      'test-results/**',
+      'blob-report/**',
+    ],
   },
   ionic,
   {
@@ -22,6 +31,13 @@ module.exports = defineConfig([
         'error',
         { argsIgnorePattern: '^_', varsIgnorePattern: '^(h|_template_)$' },
       ],
+    },
+  },
+  {
+    // The Playwright tests and config run in Node.
+    files: ['e2e/**/*.ts', 'playwright.config.ts'],
+    languageOptions: {
+      globals: globals.node,
     },
   },
 ]);
