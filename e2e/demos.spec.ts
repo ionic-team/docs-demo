@@ -12,7 +12,9 @@ test.describe('Demos', () => {
       await expect(visibleTitle(page)).toHaveText(demo.title);
       await expect(page.locator('html')).toHaveClass(isIos() ? /\bios\b/ : /\bmd\b/);
       // Each demo renders inside ion-content, so check that it isn't an empty page.
-      await expect(page.locator('ion-content').filter({ visible: true }).first().locator(':scope > *')).not.toHaveCount(0);
+      await expect(page.locator('ion-content').filter({ visible: true }).first().locator(':scope > *')).not.toHaveCount(
+        0,
+      );
       expect(errors).toEqual([]);
     });
   }

@@ -22,7 +22,8 @@ export const demos = getComponents().map(({ id, name }) => ({
 }));
 
 // Ionic keeps the pages it has shown in the DOM (hidden), so only look at visible elements.
-export const visibleTitle = (page: Page): Locator => page.locator('ion-header ion-title').filter({ visible: true }).first();
+export const visibleTitle = (page: Page): Locator =>
+  page.locator('ion-header ion-title').filter({ visible: true }).first();
 
 // Collects uncaught errors and console errors while a test runs.
 export const trackErrors = (page: Page): string[] => {
