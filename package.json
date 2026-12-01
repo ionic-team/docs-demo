@@ -30,7 +30,6 @@
     "jest": "^30.4.0",
     "jest-cli": "^30.0.0",
     "jest-stencil-runner": "^0.0.20",
-    "puppeteer": "^24.10.0",
     "typescript": "^6.0.3"
   }
 }
