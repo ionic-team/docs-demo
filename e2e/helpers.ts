@@ -37,17 +37,26 @@ export const trackErrors = (page: Page): string[] => {
   return errors;
 };
 
-// The Ionic components on the page whose styles didn't load. A shadow component keeps its styles in its
-// shadow root. A scoped one gets an sc-<tag>-<mode>-h class, and Stencil adds its styles to the document.
+// The Ionic components that have no styles of their own.
+const componentsWithoutStyles = ['ion-reorder-group', 'ion-route', 'ion-router'];
+
+// The Ionic components on the page whose styles didn't load. One that hasn't hydrated yet counts as unstyled,
+// so a poll waits for it. A shadow component keeps its styles in its shadow root. A scoped one gets an
+// sc-<tag>-<mode>-h class, and Stencil adds its styles to the document. Stencil also adds the styles of the
+// rest to the document, and they start with a selector for the tag.
 export const unstyledComponents = (page: Page): Promise<string[]> =>
-  page.evaluate(() => {
+  page.evaluate((withoutStyles) => {
     const documentCss = Array.from(document.styleSheets)
       .flatMap((sheet) => Array.from(sheet.cssRules, (rule) => rule.cssText))
       .join('\n');
     const unstyled = new Set<string>();
     for (const element of Array.from(document.querySelectorAll('*'))) {
       const tag = element.localName;
-      if (!tag.startsWith('ion-')) {
+      if (!tag.startsWith('ion-') || withoutStyles.includes(tag)) {
+        continue;
+      }
+      if (!element.classList.contains('hydrated')) {
+        unstyled.add(tag);
         continue;
       }
       const shadowRoot = element.shadowRoot;
@@ -62,9 +71,13 @@ export const unstyledComponents = (page: Page): Promise<string[]> =>
         continue;
       }
       const scopedClass = Array.from(element.classList).find((name) => /^sc-ion-.+-h$/.test(name));
-      if (scopedClass && !documentCss.includes(`.${scopedClass}`)) {
+      if (scopedClass) {
+        if (!documentCss.includes(`.${scopedClass}`)) {
+          unstyled.add(tag);
+        }
+      } else if (!new RegExp(`(^|\\n)${tag}[^\\w-]`).test(documentCss)) {
         unstyled.add(tag);
       }
     }
     return Array.from(unstyled).sort();
-  });
+  }, componentsWithoutStyles);
