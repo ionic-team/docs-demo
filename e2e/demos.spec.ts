@@ -1,10 +1,10 @@
 import { expect, test } from '@playwright/test';
 
-import { demos, isIos, trackErrors, visibleTitle } from './helpers';
+import { demos, isIos, trackErrors, unstyledComponents, visibleTitle } from './helpers';
 
 test.describe('Demos', () => {
   for (const demo of demos) {
-    test(`the ${demo.name} demo loads without errors`, async ({ page }) => {
+    test(`the ${demo.name} demo loads with its styles and without errors`, async ({ page }) => {
       const errors = trackErrors(page);
 
       await page.goto(demo.path);
@@ -15,6 +15,8 @@ test.describe('Demos', () => {
       await expect(page.locator('ion-content').filter({ visible: true }).first().locator(':scope > *')).not.toHaveCount(
         0,
       );
+      // Catches components that render without their styles, which a build-tool update can cause.
+      await expect.poll(() => unstyledComponents(page)).toEqual([]);
       expect(errors).toEqual([]);
     });
   }

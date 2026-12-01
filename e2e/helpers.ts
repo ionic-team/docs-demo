@@ -36,3 +36,35 @@ export const trackErrors = (page: Page): string[] => {
   });
   return errors;
 };
+
+// The Ionic components on the page whose styles didn't load. A shadow component keeps its styles in its
+// shadow root. A scoped one gets an sc-<tag>-<mode>-h class, and Stencil adds its styles to the document.
+export const unstyledComponents = (page: Page): Promise<string[]> =>
+  page.evaluate(() => {
+    const documentCss = Array.from(document.styleSheets)
+      .flatMap((sheet) => Array.from(sheet.cssRules, (rule) => rule.cssText))
+      .join('\n');
+    const unstyled = new Set<string>();
+    for (const element of Array.from(document.querySelectorAll('*'))) {
+      const tag = element.localName;
+      if (!tag.startsWith('ion-')) {
+        continue;
+      }
+      const shadowRoot = element.shadowRoot;
+      if (shadowRoot) {
+        const sheets = [
+          ...shadowRoot.adoptedStyleSheets,
+          ...Array.from(shadowRoot.querySelectorAll('style'), (style) => style.sheet),
+        ];
+        if (!sheets.some((sheet) => sheet && sheet.cssRules.length > 0)) {
+          unstyled.add(tag);
+        }
+        continue;
+      }
+      const scopedClass = Array.from(element.classList).find((name) => /^sc-ion-.+-h$/.test(name));
+      if (scopedClass && !documentCss.includes(`.${scopedClass}`)) {
+        unstyled.add(tag);
+      }
+    }
+    return Array.from(unstyled).sort();
+  });
