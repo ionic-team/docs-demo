@@ -1,4 +1,3 @@
-import { menuController } from '@ionic/core';
 import { Component, Element, h } from '@stencil/core';
 
 @Component({
@@ -9,7 +8,8 @@ export class Menu {
   @Element() el;
 
   openMenu = async () => {
-    menuController.open();
+    // The menuController imported from @ionic/core doesn't see the menus the app registers, so open the menu directly.
+    await this.el.querySelector('ion-menu').open();
   };
 
   render() {
