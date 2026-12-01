@@ -25,7 +25,7 @@
       "groupName": "stencil"
     },
     {
-      "matchPackageNames": ["jest", "jest-cli", "@types/jest", "jest-stencil-runner", "@playwright/test"],
+      "matchPackageNames": ["vitest", "@stencil/vitest", "@playwright/test"],
       "groupName": "testing"
     },
     {
