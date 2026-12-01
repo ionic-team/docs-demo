@@ -8,7 +8,7 @@
     "dist/"
   ],
   "scripts": {
-    "lint": "eslint src/ --ext .js,.ts,.jsx,.tsx",
+    "lint": "eslint src/ --max-warnings 0",
     "lint.fix": "npm run lint -- --fix",
     "build": "stencil build",
     "start": "stencil build --dev --watch --serve",
