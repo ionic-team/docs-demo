@@ -1,13 +1,10 @@
-import { newSpecPage } from 'jest-stencil-runner';
+import { describe, expect, h, it, render } from '@stencil/vitest';
 
-import { AppHome } from './app-home';
+import './app-home';
 
 describe('app-home', () => {
   it('renders with correct structure', async () => {
-    const { root } = await newSpecPage({
-      components: [AppHome],
-      html: '<app-home></app-home>',
-    });
+    const { root } = await render(<app-home />);
 
     // Check that the component renders
     expect(root).toBeTruthy();
@@ -23,10 +20,7 @@ describe('app-home', () => {
   });
 
   it('renders dark mode toggle', async () => {
-    const { root } = await newSpecPage({
-      components: [AppHome],
-      html: '<app-home></app-home>',
-    });
+    const { root } = await render(<app-home />);
 
     // Check for dark mode toggle
     const toggle = root.querySelector('ion-toggle');
@@ -40,10 +34,7 @@ describe('app-home', () => {
   });
 
   it('renders component list', async () => {
-    const { root } = await newSpecPage({
-      components: [AppHome],
-      html: '<app-home></app-home>',
-    });
+    const { root } = await render(<app-home />);
 
     // Check for home list
     const homeList = root.querySelector('ion-list.home-list');
@@ -61,10 +52,7 @@ describe('app-home', () => {
   });
 
   it('generates correct href for regular components', async () => {
-    const { root } = await newSpecPage({
-      components: [AppHome],
-      html: '<app-home></app-home>',
-    });
+    const { root } = await render(<app-home />);
 
     // Find accordion item (first in the list)
     const accordionItem = root.querySelector('ion-item[href="/component/accordion"]');
@@ -76,10 +64,7 @@ describe('app-home', () => {
   });
 
   it('generates special href for tabs component', async () => {
-    const { root } = await newSpecPage({
-      components: [AppHome],
-      html: '<app-home></app-home>',
-    });
+    const { root } = await render(<app-home />);
 
     // Tabs should have special href
     const tabsItem = root.querySelector('ion-item[href="/component/tabs/music"]');
@@ -88,10 +73,7 @@ describe('app-home', () => {
   });
 
   it('has correct CSS classes', async () => {
-    const { root } = await newSpecPage({
-      components: [AppHome],
-      html: '<app-home></app-home>',
-    });
+    const { root } = await render(<app-home />);
 
     // Check theme list class
     const themeList = root.querySelector('ion-list.theme-list');

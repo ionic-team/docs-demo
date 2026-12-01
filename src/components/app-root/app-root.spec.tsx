@@ -1,13 +1,10 @@
-import { newSpecPage } from 'jest-stencil-runner';
+import { describe, expect, h, it, render } from '@stencil/vitest';
 
-import { AppRoot } from './app-root';
+import './app-root';
 
 describe('app-root', () => {
   it('renders with correct structure', async () => {
-    const { root } = await newSpecPage({
-      components: [AppRoot],
-      html: '<app-root></app-root>',
-    });
+    const { root } = await render(<app-root />);
 
     expect(root).toBeTruthy();
 
@@ -25,10 +22,7 @@ describe('app-root', () => {
   });
 
   it('renders home routes', async () => {
-    const { root } = await newSpecPage({
-      components: [AppRoot],
-      html: '<app-root></app-root>',
-    });
+    const { root } = await render(<app-root />);
 
     // Check home routes exist
     const homeRoute = root.querySelector('ion-route[url="/"][component="app-home"]');
@@ -39,10 +33,7 @@ describe('app-root', () => {
   });
 
   it('renders component routes', async () => {
-    const { root } = await newSpecPage({
-      components: [AppRoot],
-      html: '<app-root></app-root>',
-    });
+    const { root } = await render(<app-root />);
 
     // Check that component routes are generated
     const componentRoutes = root.querySelectorAll('ion-route[url^="/component/"]:not([url="/component"])');
@@ -55,10 +46,7 @@ describe('app-root', () => {
   });
 
   it('renders tabs routes', async () => {
-    const { root } = await newSpecPage({
-      components: [AppRoot],
-      html: '<app-root></app-root>',
-    });
+    const { root } = await render(<app-root />);
 
     // Check tabs routes
     const tabsMusicRoute = root.querySelector('ion-route[url="/component/tabs/music"]');
