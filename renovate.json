@@ -1,0 +1,52 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    ":semanticCommitTypeAll(chore)"
+  ],
+  "description": "Renovate may only open or update PRs on Mondays, 6-10am ET.",
+  "timezone": "America/New_York",
+  "minimumReleaseAge": "3 days",
+  "minimumReleaseAgePackageManagerSync": true,
+  "schedule": ["* 6-10 * * 1"],
+  "semanticCommits": "enabled",
+  "platformAutomerge": false,
+  "lockFileMaintenance": {
+    "enabled": true,
+    "automerge": true
+  },
+  "packageRules": [
+    {
+      "matchPackageNames": ["@ionic/**"],
+      "groupName": "ionic"
+    },
+    {
+      "matchPackageNames": ["@stencil/**"],
+      "groupName": "stencil"
+    },
+    {
+      "matchPackageNames": ["jest", "jest-cli", "@types/jest", "jest-stencil-runner", "@playwright/test"],
+      "groupName": "testing"
+    },
+    {
+      "matchPackageNames": [
+        "eslint",
+        "@eslint/**",
+        "@typescript-eslint/**",
+        "typescript"
+      ],
+      "groupName": "dev-tools"
+    },
+    {
+      "matchPackageNames": ["typescript"],
+      "allowedVersions": "<7.0.0",
+      "description": "Stay on TypeScript 6.x. typescript-eslint doesn't support TypeScript 7 yet."
+    },
+    {
+      "description": "Automerge minor and patch updates once CI passes. Majors and 0.x packages, where a minor can break, still need review.",
+      "matchUpdateTypes": ["minor", "patch"],
+      "matchCurrentVersion": "!/^0/",
+      "automerge": true
+    }
+  ]
+}
