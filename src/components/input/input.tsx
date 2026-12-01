@@ -16,7 +16,7 @@ export class Input {
 
     const alert = await alertController.create({
       header: 'Account Created',
-      message: `Created account for: <b>${this.firstName} ${this.lastName}</b>`,
+      message: `Created account for: ${this.firstName} ${this.lastName}`,
       buttons: [
         {
           text: 'OK',
