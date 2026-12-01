@@ -1,6 +1,8 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from '@playwright/test';
 
+import { visibleButton } from './helpers';
+
 // A select on the Select demo, found by its label.
 const select = (page: Page, label: string) => page.locator('ion-select').filter({ hasText: label });
 
@@ -122,5 +124,33 @@ test.describe('Forms', () => {
     await knob.focus();
     await page.keyboard.press('ArrowRight');
     await expect(knob).toHaveAttribute('aria-valuenow', '21');
+  });
+
+  test('submitting the Input form shows the account that was created', async ({ page }) => {
+    await page.goto('/component/input');
+    await page.getByRole('textbox', { name: 'First Name' }).fill('Ada');
+    await page.getByRole('textbox', { name: 'Last Name' }).fill('Lovelace');
+    await visibleButton(page, 'Create account').click();
+
+    const alert = page.getByRole('alertdialog');
+    await expect(alert.getByRole('heading', { name: 'Account Created' })).toBeVisible();
+    await expect(alert).toContainText('Created account for: Ada Lovelace');
+
+    await alert.getByRole('button', { name: 'OK' }).click();
+    await expect(page.locator('ion-alert')).toHaveCount(0);
+  });
+
+  test('entering a full code in the Input OTP shows it in a toast and clears the code', async ({ page }) => {
+    await page.goto('/component/input-otp');
+    const otp = page.locator('ion-input-otp');
+
+    await otp.locator('input').first().click();
+    await page.keyboard.type('1234');
+
+    const toast = page.locator('ion-toast');
+    await expect(toast).toContainText('Entered OTP: 1234');
+    // The demo clears the code once the toast closes.
+    await expect(toast).toHaveCount(0);
+    await expect(otp).toHaveJSProperty('value', '');
   });
 });
