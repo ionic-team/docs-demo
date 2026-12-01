@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-import { visibleButton, visibleTitle } from './helpers';
+import { isIos, visibleButton, visibleTitle } from './helpers';
 
 test.describe('Navigation', () => {
   test('Open Menu shows the menu and Escape closes it', async ({ page }) => {
@@ -49,5 +49,41 @@ test.describe('Navigation', () => {
         `https://ionicframework.com/docs/${framework}/navigation`,
       );
     }
+  });
+
+  test('tapping the collapsed breadcrumbs shows them all', async ({ page }) => {
+    await page.goto('/component/breadcrumbs');
+    const breadcrumbs = page.locator('ion-breadcrumb').filter({ visible: true });
+    // Three show until the collapsed ones are expanded. In md mode each one's text also includes its separator.
+    await expect(breadcrumbs).toHaveCount(3);
+
+    await page.getByRole('button', { name: 'Show more breadcrumbs' }).click();
+    await expect(breadcrumbs).toHaveText([/Home/, /Electronics/, /Photography/, /Cameras/, /Film/, /35 mm/]);
+  });
+
+  test('the Toolbar search button shows a searchbar and Cancel hides it', async ({ page }) => {
+    test.skip(isIos(), 'The iOS toolbar shows a segment instead of the search button.');
+    await page.goto('/component/toolbar');
+    const header = page.locator('ion-header').first();
+
+    await header.locator('ion-buttons[slot="end"] ion-button').click();
+    const searchbar = header.locator('ion-searchbar');
+    await expect(searchbar).toBeVisible();
+
+    await searchbar.getByRole('button', { name: 'Cancel' }).click();
+    await expect(searchbar).toHaveCount(0);
+    await expect(header.locator('ion-title')).toHaveText('Toolbar');
+  });
+
+  test('the footer button in the Toolbar demo toggles its text', async ({ page }) => {
+    await page.goto('/component/toolbar');
+    const button = page.locator('#changeText');
+    await expect(button).not.toContainText('Toggle');
+
+    await button.click();
+    await expect(button).toContainText('Toggle');
+
+    await button.click();
+    await expect(button).not.toContainText('Toggle');
   });
 });
