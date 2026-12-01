@@ -29,6 +29,13 @@ npm run build
 ```
 
 
+## Linting
+
+The code is checked with [ESLint](https://eslint.org/) and formatted with [Prettier](https://prettier.io/), using Ionic's shared configs. Pull requests must pass `npm run lint`.
+
+- Check for issues: `npm run lint`
+- Fix what can be fixed automatically: `npm run lint:fix`
+
 ## Unit Tests
 
 To run the unit tests once, run:
@@ -40,5 +47,5 @@ npm test
 To run the unit tests and watch for file changes during development, run:
 
 ```bash
-npm run test:watch
+npm run test:unit:watch
 ```
