@@ -81,3 +81,7 @@ export const unstyledComponents = (page: Page): Promise<string[]> =>
     }
     return Array.from(unstyled).sort();
   }, componentsWithoutStyles);
+
+// A button shown on the current page, found by its accessible name.
+export const visibleButton = (page: Page, name: string): Locator =>
+  page.getByRole('button', { name, exact: true }).filter({ visible: true });
