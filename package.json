@@ -22,7 +22,7 @@
   },
   "prettier": "@ionic/prettier-config",
   "engines": {
-    "node": "^22.12.0 || >=24.0.0"
+    "node": "^22.13.0 || >=24.0.0"
   },
   "dependencies": {
     "@ionic/core": "^9.0.0"
