@@ -40,5 +40,5 @@ npm test
 To run the unit tests and watch for file changes during development, run:
 
 ```bash
-npm run test.watch
+npm run test:watch
 ```
