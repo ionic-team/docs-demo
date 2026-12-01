@@ -2,7 +2,7 @@ import { Component, h } from '@stencil/core';
 
 @Component({
   tag: 'component-text',
-  styleUrl: 'text.css'
+  styleUrl: 'text.css',
 })
 export class Text {
   render() {
@@ -42,11 +42,11 @@ export class Text {
         </ion-text>
 
         <p>
-            Donec magna odio, <ion-text color="primary">semper</ion-text> ac nibh et, vestibulum eleifend felis.
-            Donec <ion-text color="secondary">pulvinar</ion-text> ex non quam vulputate malesuada in a magna.
-            Praesent massa arcu, <ion-text color="tertiary">vehicula</ion-text> id pharetra et, cursus at lectus.
+          Donec magna odio, <ion-text color="primary">semper</ion-text> ac nibh et, vestibulum eleifend felis. Donec{' '}
+          <ion-text color="secondary">pulvinar</ion-text> ex non quam vulputate malesuada in a magna. Praesent massa
+          arcu, <ion-text color="tertiary">vehicula</ion-text> id pharetra et, cursus at lectus.
         </p>
-      </ion-content>
+      </ion-content>,
     ];
   }
 }

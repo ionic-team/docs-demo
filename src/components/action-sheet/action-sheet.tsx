@@ -1,10 +1,9 @@
-import { Component, h } from '@stencil/core';
-
 import { actionSheetController, getMode } from '@ionic/core';
+import { Component, h } from '@stencil/core';
 
 @Component({
   tag: 'component-action-sheet',
-  styleUrl: 'action-sheet.css'
+  styleUrl: 'action-sheet.css',
 })
 export class ActionSheet {
   mode!: string;
@@ -14,42 +13,48 @@ export class ActionSheet {
 
     const actionSheet = await actionSheetController.create({
       header: 'Albums',
-      buttons: [{
-        text: 'Delete',
-        role: 'destructive',
-        icon: mode !== 'ios' ? 'trash-outline' : null,
-        handler: () => {
-          console.log('Delete clicked');
-        }
-      }, {
-        text: 'Share',
-        icon: mode !== 'ios' ? 'share-outline' : null,
-        handler: () => {
-          console.log('Share clicked');
-        }
-      }, {
-        text: 'Play (open modal)',
-        icon: mode !== 'ios' ? 'play-circle-outline' : null,
-        handler: () => {
-          console.log('Play clicked');
-        }
-      }, {
-        text: 'Favorite',
-        icon: mode !== 'ios' ? 'heart-outline' : null,
-        handler: () => {
-          console.log('Favorite clicked');
-        }
-      }, {
-        text: 'Cancel',
-        icon: mode !== 'ios' ? 'close' : null,
-        role: 'cancel',
-        handler: () => {
-          console.log('Cancel clicked');
-        }
-      }]
+      buttons: [
+        {
+          text: 'Delete',
+          role: 'destructive',
+          icon: mode !== 'ios' ? 'trash-outline' : null,
+          handler: () => {
+            console.log('Delete clicked');
+          },
+        },
+        {
+          text: 'Share',
+          icon: mode !== 'ios' ? 'share-outline' : null,
+          handler: () => {
+            console.log('Share clicked');
+          },
+        },
+        {
+          text: 'Play (open modal)',
+          icon: mode !== 'ios' ? 'play-circle-outline' : null,
+          handler: () => {
+            console.log('Play clicked');
+          },
+        },
+        {
+          text: 'Favorite',
+          icon: mode !== 'ios' ? 'heart-outline' : null,
+          handler: () => {
+            console.log('Favorite clicked');
+          },
+        },
+        {
+          text: 'Cancel',
+          icon: mode !== 'ios' ? 'close' : null,
+          role: 'cancel',
+          handler: () => {
+            console.log('Cancel clicked');
+          },
+        },
+      ],
     });
     await actionSheet.present();
-  }
+  };
 
   render() {
     const description = `The <b>Action Sheet</b> is a dialog that displays a set of options. It appears on
@@ -72,9 +77,11 @@ export class ActionSheet {
         <component-details description={description} url={url}></component-details>
 
         <div class="ion-padding-start ion-padding-end">
-          <ion-button class="ion-text-wrap" expand="block" onClick={this.open}>Open Action Sheet</ion-button>
+          <ion-button class="ion-text-wrap" expand="block" onClick={this.open}>
+            Open Action Sheet
+          </ion-button>
         </div>
-      </ion-content>
+      </ion-content>,
     ];
   }
 }

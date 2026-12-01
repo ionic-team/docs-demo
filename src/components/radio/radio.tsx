@@ -2,7 +2,7 @@ import { Component, h } from '@stencil/core';
 
 @Component({
   tag: 'component-radio',
-  styleUrl: 'radio.css'
+  styleUrl: 'radio.css',
 })
 export class Radio {
   render() {
@@ -23,15 +23,21 @@ export class Radio {
               <ion-label>Fruit</ion-label>
             </ion-list-header>
             <ion-item>
-              <ion-radio label-placement="end" justify="start" color="success" value="apple">Apple</ion-radio>
+              <ion-radio label-placement="end" justify="start" color="success" value="apple">
+                Apple
+              </ion-radio>
             </ion-item>
 
             <ion-item>
-              <ion-radio label-placement="end" justify="start" color="tertiary" value="grape">Grape</ion-radio>
+              <ion-radio label-placement="end" justify="start" color="tertiary" value="grape">
+                Grape
+              </ion-radio>
             </ion-item>
 
             <ion-item>
-              <ion-radio label-placement="end" justify="start" color="danger" value="cherry">Cherry</ion-radio>
+              <ion-radio label-placement="end" justify="start" color="danger" value="cherry">
+                Cherry
+              </ion-radio>
             </ion-item>
           </ion-radio-group>
 
@@ -40,31 +46,43 @@ export class Radio {
               <ion-label>Pizza Topping</ion-label>
             </ion-list-header>
             <ion-item>
-              <ion-radio color="primary" value="beef">Beef</ion-radio>
+              <ion-radio color="primary" value="beef">
+                Beef
+              </ion-radio>
             </ion-item>
 
             <ion-item>
-              <ion-radio color="secondary" value="anchovies">Anchovies</ion-radio>
+              <ion-radio color="secondary" value="anchovies">
+                Anchovies
+              </ion-radio>
             </ion-item>
 
             <ion-item>
-              <ion-radio color="tertiary" value="sausage">Sausage</ion-radio>
+              <ion-radio color="tertiary" value="sausage">
+                Sausage
+              </ion-radio>
             </ion-item>
 
             <ion-item>
-              <ion-radio color="success" value="tomato">Bellpepper</ion-radio>
+              <ion-radio color="success" value="tomato">
+                Bellpepper
+              </ion-radio>
             </ion-item>
 
             <ion-item>
-              <ion-radio color="warning" value="carrot">Tomato</ion-radio>
+              <ion-radio color="warning" value="carrot">
+                Tomato
+              </ion-radio>
             </ion-item>
 
             <ion-item>
-              <ion-radio color="danger" value="pepperoni">Pepperoni</ion-radio>
+              <ion-radio color="danger" value="pepperoni">
+                Pepperoni
+              </ion-radio>
             </ion-item>
           </ion-radio-group>
         </ion-list>
-      </ion-content>
+      </ion-content>,
     ];
   }
 }

@@ -1,10 +1,9 @@
-import { Component, h } from '@stencil/core';
-
 import { toastController } from '@ionic/core';
+import { Component, h } from '@stencil/core';
 
 @Component({
   tag: 'component-toast',
-  styleUrl: 'toast.css'
+  styleUrl: 'toast.css',
 })
 export class Toast {
   openToast = async () => {
@@ -12,14 +11,16 @@ export class Toast {
       color: 'dark',
       duration: 2000,
       message: 'Paired successfully',
-      buttons: [{
-        text: 'Close',
-        role: 'cancel'
-      }]
+      buttons: [
+        {
+          text: 'Close',
+          role: 'cancel',
+        },
+      ],
     });
 
     toast.present();
-  }
+  };
   render() {
     const description = `The <b>Toast</b> is a subtle notification commonly used in modern
       applications. It can be used to provide feedback about an operation or to display a
@@ -41,9 +42,11 @@ export class Toast {
         <component-details description={description} url={url}></component-details>
 
         <div class="ion-padding-start ion-padding-end">
-          <ion-button expand="block" onClick={this.openToast}>Open Toast</ion-button>
+          <ion-button expand="block" onClick={this.openToast}>
+            Open Toast
+          </ion-button>
         </div>
-      </ion-content>
+      </ion-content>,
     ];
   }
 }

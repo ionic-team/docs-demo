@@ -2,7 +2,7 @@ import { Component, Element, State, h } from '@stencil/core';
 
 @Component({
   tag: 'component-searchbar',
-  styleUrl: 'searchbar.css'
+  styleUrl: 'searchbar.css',
 })
 export class Searchbar {
   @Element() el;
@@ -47,14 +47,14 @@ export class Searchbar {
     'Tokio',
     'Uelzen',
     'Washington',
-  ]
+  ];
 
   @State() items = this.cities;
 
   handleSearch = (event: any) => {
     const query = event.target.value.toLowerCase();
-    this.items = this.cities.filter(x => x.toLocaleLowerCase().indexOf(query) >= 0);
-  }
+    this.items = this.cities.filter((x) => x.toLocaleLowerCase().indexOf(query) >= 0);
+  };
 
   render() {
     return [
@@ -72,7 +72,7 @@ export class Searchbar {
 
       <ion-content fullscreen={true}>
         <ion-list>
-          {this.items.map(item => {
+          {this.items.map((item) => {
             return (
               <ion-item>
                 <ion-label>{item}</ion-label>
@@ -80,7 +80,7 @@ export class Searchbar {
             );
           })}
         </ion-list>
-      </ion-content>
+      </ion-content>,
     ];
   }
 }

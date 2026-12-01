@@ -1,51 +1,27 @@
-const js = require('@eslint/js');
-const typescript = require('@typescript-eslint/eslint-plugin');
-const typescriptParser = require('@typescript-eslint/parser');
+// @ts-check
+const ionic = require('@ionic/eslint-config/recommended');
+const { defineConfig } = require('eslint/config');
+const globals = require('globals');
 
-module.exports = [
-  js.configs.recommended,
+module.exports = defineConfig([
   {
-    files: ['**/*.ts', '**/*.tsx', '**/*.js', '**/*.jsx'],
+    ignores: ['www/**', 'dist/**', '.stencil/**', 'coverage/**', 'src/components.d.ts'],
+  },
+  ionic,
+  {
+    files: ['src/**/*.{ts,tsx}'],
     languageOptions: {
-      parser: typescriptParser,
-      parserOptions: {
-        ecmaVersion: 'latest',
-        sourceType: 'module',
-      },
-      globals: {
-        // Browser globals
-        document: 'readonly',
-        window: 'readonly',
-        console: 'readonly',
-        setTimeout: 'readonly',
-        CustomEvent: 'readonly',
-        HTMLElement: 'readonly',
-        MouseEvent: 'readonly',
-        // Jest globals
-        describe: 'readonly',
-        it: 'readonly',
-        expect: 'readonly',
-        // Stencil globals
-        h: 'readonly',
-        HTMLIonModalElement: 'readonly',
-        HTMLIonInfiniteScrollElement: 'readonly',
-        HTMLIonProgressBarElement: 'readonly',
-        HTMLIonRefresherElement: 'readonly',
-        HTMLIonReorderGroupElement: 'readonly'
-      }
-    },
-    plugins: {
-      '@typescript-eslint': typescript,
+      globals: { ...globals.browser, ...globals.jest },
     },
     rules: {
-      ...typescript.configs.recommended.rules,
-      // Allow both 'h' and '_template_' to be unused
-      '@typescript-eslint/no-unused-vars': ['error', {
-        'argsIgnorePattern': '^_',
-        'varsIgnorePattern': '^(h|_template_)$'
-      }],
-      // Allow any type in certain cases
-      '@typescript-eslint/no-explicit-any': 'off'
+      // Stencil calls render() and the event handlers, so their return types add nothing. Ionic's own
+      // Stencil components turn this off too.
+      '@typescript-eslint/explicit-module-boundary-types': 'off',
+      // JSX compiles to calls to Stencil's h(), and the component template is only copied by the generator.
+      '@typescript-eslint/no-unused-vars': [
+        'error',
+        { argsIgnorePattern: '^_', varsIgnorePattern: '^(h|_template_)$' },
+      ],
     },
   },
-];
+]);

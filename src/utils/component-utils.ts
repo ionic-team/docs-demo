@@ -45,4 +45,4 @@ export const getComponents = () => {
     { name: 'Toggle', icon: '/assets/component-icon.svg', id: 'toggle' },
     { name: 'Toolbar', icon: '/assets/component-icon.svg', id: 'toolbar' },
   ];
-}
+};

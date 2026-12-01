@@ -1,7 +1,7 @@
 import { Component, h } from '@stencil/core';
 
 @Component({
-  tag: 'popover-example-page'
+  tag: 'popover-example-page',
 })
 export class PopoverExamplePage {
   render() {
@@ -15,6 +15,6 @@ export class PopoverExamplePage {
         <ion-item button>Showcase</ion-item>
         <ion-item button>GitHub Repo</ion-item>
       </ion-list>
-    )
+    );
   }
 }

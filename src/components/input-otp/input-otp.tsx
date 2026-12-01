@@ -1,9 +1,9 @@
-import { Component, h, State } from '@stencil/core';
 import { toastController } from '@ionic/core';
+import { Component, h, State } from '@stencil/core';
 
 @Component({
   tag: 'component-input-otp',
-  styleUrl: 'input-otp.css'
+  styleUrl: 'input-otp.css',
 })
 export class InputOtp {
   otpRef: any;
@@ -12,7 +12,7 @@ export class InputOtp {
 
   setFocus = () => {
     this.otpRef?.setFocus();
-  }
+  };
 
   componentDidLoad() {
     this.setFocus();
@@ -24,13 +24,13 @@ export class InputOtp {
     const toast = await toastController.create({
       message: `Entered OTP: ${otp}`,
       duration: 1000,
-      position: 'bottom'
+      position: 'bottom',
     });
 
     await toast.present();
     await toast.onDidDismiss();
     this.reset();
-  }
+  };
 
   reset = () => {
     if (this.otpRef) {
@@ -39,7 +39,7 @@ export class InputOtp {
     if (document.activeElement instanceof HTMLElement) {
       document.activeElement.blur();
     }
-  }
+  };
 
   render() {
     return [
@@ -58,7 +58,7 @@ export class InputOtp {
           <p>Please enter the 4-digit code sent to your device</p>
 
           <ion-input-otp
-            ref={el => (this.otpRef = el)}
+            ref={(el) => (this.otpRef = el)}
             onIonComplete={this.handleOtpComplete}
             separators="2"
             class="ion-margin-top"

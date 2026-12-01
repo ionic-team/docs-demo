@@ -2,12 +2,12 @@ import { Component, h } from '@stencil/core';
 
 @Component({
   tag: 'component-accordion',
-  styleUrl: 'accordion.css'
+  styleUrl: 'accordion.css',
 })
 export class Accordion {
-
   render() {
-    const description = '<b>Accordions</b> provide collapsible sections in your content to reduce vertical space while providing a way of organizing and grouping information. All <code>ion-accordion</code> components should be grouped inside <code>ion-accordion-group</code> components.';
+    const description =
+      '<b>Accordions</b> provide collapsible sections in your content to reduce vertical space while providing a way of organizing and grouping information. All <code>ion-accordion</code> components should be grouped inside <code>ion-accordion-group</code> components.';
     const url = 'accordion';
 
     return [
@@ -76,7 +76,7 @@ export class Accordion {
             </ion-list>
           </ion-accordion>
         </ion-accordion-group>
-      </ion-content>
+      </ion-content>,
     ];
   }
 }

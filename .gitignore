@@ -1,26 +1,25 @@
-dist/
-!www/favicon.ico
-www/
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
-*~
-*.sw[mnpcod]
-*.log
-*.lock
-*.tmp
-*.tmp.*
-log.txt
-*.sublime-project
-*.sublime-workspace
+# dependencies
+/node_modules
 
-.stencil/
-.idea/
-.vscode/
-.sass-cache/
-.versions/
-node_modules/
-$RECYCLE.BIN/
+# testing
+/coverage
 
+# production
+/www
+/dist
+/.stencil
+
+# misc
 .DS_Store
-Thumbs.db
-UserInterfaceState.xcuserstate
 .env
+.env.*
+/.vscode/*
+!/.vscode/extensions.json
+.idea
+
+npm-debug.log*
+
+# Optional eslint cache
+.eslintcache

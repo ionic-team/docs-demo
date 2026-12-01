@@ -1,6 +1,5 @@
-import { Component, h } from '@stencil/core';
-
 import { modalController } from '@ionic/core';
+import { Component, h } from '@stencil/core';
 
 @Component({
   tag: 'component-modal-content',
@@ -8,7 +7,7 @@ import { modalController } from '@ionic/core';
 export class ModalContent {
   dismiss = () => {
     modalController.dismiss();
-  }
+  };
 
   render() {
     return [
@@ -29,7 +28,7 @@ export class ModalContent {
         <ion-list>
           <ion-item>
             <ion-avatar slot="start">
-              <ion-img src="/assets/avatar-gollum.jpg"/>
+              <ion-img src="/assets/avatar-gollum.jpg" />
             </ion-avatar>
             <ion-label>
               <h2>Gollum</h2>
@@ -38,7 +37,7 @@ export class ModalContent {
           </ion-item>
           <ion-item>
             <ion-avatar slot="start">
-              <ion-img src="/assets/avatar-frodo.jpg"/>
+              <ion-img src="/assets/avatar-frodo.jpg" />
             </ion-avatar>
             <ion-label>
               <h2>Frodo</h2>
@@ -47,7 +46,7 @@ export class ModalContent {
           </ion-item>
           <ion-item lines="full">
             <ion-avatar slot="start">
-              <ion-img src="/assets/avatar-samwise.jpg"/>
+              <ion-img src="/assets/avatar-samwise.jpg" />
             </ion-avatar>
             <ion-label>
               <h2>Samwise</h2>
@@ -55,7 +54,7 @@ export class ModalContent {
             </ion-label>
           </ion-item>
         </ion-list>
-      </ion-content>
-    ]
+      </ion-content>,
+    ];
   }
 }

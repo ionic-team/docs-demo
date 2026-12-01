@@ -2,7 +2,7 @@ import { Component, h } from '@stencil/core';
 
 @Component({
   tag: 'component-thumbnail',
-  styleUrl: 'thumbnail.css'
+  styleUrl: 'thumbnail.css',
 })
 export class Thumbnail {
   render() {
@@ -18,9 +18,7 @@ export class Thumbnail {
 
       <ion-content fullscreen={true}>
         <ion-list-header>
-          <ion-label>
-            Default
-          </ion-label>
+          <ion-label>Default</ion-label>
         </ion-list-header>
         <ion-thumbnail class="ion-margin-start">
           <img src="/assets/thumbnail.svg" />
@@ -28,9 +26,7 @@ export class Thumbnail {
 
         <ion-list>
           <ion-list-header>
-            <ion-label>
-              Item Thumbnails
-            </ion-label>
+            <ion-label>Item Thumbnails</ion-label>
           </ion-list-header>
           <ion-item>
             <ion-thumbnail slot="start">
@@ -83,7 +79,7 @@ export class Thumbnail {
             </ion-label>
           </ion-item>
         </ion-list>
-      </ion-content>
+      </ion-content>,
     ];
   }
 }

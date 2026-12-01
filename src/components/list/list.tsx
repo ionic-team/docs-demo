@@ -2,7 +2,7 @@ import { Component, h } from '@stencil/core';
 
 @Component({
   tag: 'component-list',
-  styleUrl: 'list.css'
+  styleUrl: 'list.css',
 })
 export class List {
   render() {
@@ -19,9 +19,7 @@ export class List {
       <ion-content fullscreen={true}>
         <ion-list>
           <ion-list-header>
-            <ion-label>
-              Recent Conversations
-            </ion-label>
+            <ion-label>Recent Conversations</ion-label>
           </ion-list-header>
 
           <ion-item>
@@ -71,9 +69,7 @@ export class List {
 
         <ion-list>
           <ion-list-header>
-            <ion-label>
-              Online
-            </ion-label>
+            <ion-label>Online</ion-label>
           </ion-list-header>
 
           <ion-item>
@@ -120,7 +116,7 @@ export class List {
             </ion-label>
           </ion-item>
         </ion-list>
-      </ion-content>
+      </ion-content>,
     ];
   }
 }

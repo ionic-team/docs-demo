@@ -2,7 +2,7 @@ import { Component, h } from '@stencil/core';
 
 @Component({
   tag: 'component-grid',
-  styleUrl: 'grid.css'
+  styleUrl: 'grid.css',
 })
 export class Grid {
   render() {
@@ -90,7 +90,7 @@ export class Grid {
             </ion-col>
           </ion-row>
         </ion-grid>
-      </ion-content>
+      </ion-content>,
     ];
   }
 }

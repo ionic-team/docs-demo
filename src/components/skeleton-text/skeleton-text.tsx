@@ -2,7 +2,7 @@ import { Component, Element, h } from '@stencil/core';
 
 @Component({
   tag: 'component-skeleton-text',
-  styleUrl: 'skeleton-text.css'
+  styleUrl: 'skeleton-text.css',
 })
 export class SkeletonText {
   @Element() el;
@@ -17,8 +17,7 @@ export class SkeletonText {
 
     this.el.querySelector('#skeleton').style.display = skeletonDisplay === 'none' ? 'block' : 'none';
     this.el.querySelector('#data').style.display = dataDisplay === 'none' ? 'block' : 'none';
-
-  }
+  };
   render() {
     return [
       <ion-header translucent={true}>
@@ -36,9 +35,7 @@ export class SkeletonText {
       <ion-content fullscreen={true}>
         <ion-list id="data">
           <ion-list-header>
-            <ion-label>
-              Albums
-            </ion-label>
+            <ion-label>Albums</ion-label>
           </ion-list-header>
           <ion-item>
             <ion-thumbnail slot="start">
@@ -120,7 +117,6 @@ export class SkeletonText {
               <p>2018</p>
             </ion-label>
           </ion-item>
-
         </ion-list>
         <ion-list id="skeleton">
           <ion-list-header>
@@ -185,10 +181,10 @@ export class SkeletonText {
                 <ion-skeleton-text animated style={{ width: '80%' }}></ion-skeleton-text>
               </h3>
               <p>
-                <ion-skeleton-text animated style={{ width: '60%' }} ></ion-skeleton-text>
+                <ion-skeleton-text animated style={{ width: '60%' }}></ion-skeleton-text>
               </p>
               <p>
-                <ion-skeleton-text animated style={{ width: '30%' }} ></ion-skeleton-text>
+                <ion-skeleton-text animated style={{ width: '30%' }}></ion-skeleton-text>
               </p>
             </ion-label>
           </ion-item>
@@ -201,10 +197,10 @@ export class SkeletonText {
                 <ion-skeleton-text animated style={{ width: '80%' }}></ion-skeleton-text>
               </h3>
               <p>
-                <ion-skeleton-text animated style={{ width: '60%' }} ></ion-skeleton-text>
+                <ion-skeleton-text animated style={{ width: '60%' }}></ion-skeleton-text>
               </p>
               <p>
-                <ion-skeleton-text animated style={{ width: '30%' }} ></ion-skeleton-text>
+                <ion-skeleton-text animated style={{ width: '30%' }}></ion-skeleton-text>
               </p>
             </ion-label>
           </ion-item>
@@ -217,10 +213,10 @@ export class SkeletonText {
                 <ion-skeleton-text animated style={{ width: '80%' }}></ion-skeleton-text>
               </h3>
               <p>
-                <ion-skeleton-text animated style={{ width: '60%' }} ></ion-skeleton-text>
+                <ion-skeleton-text animated style={{ width: '60%' }}></ion-skeleton-text>
               </p>
               <p>
-                <ion-skeleton-text animated style={{ width: '30%' }} ></ion-skeleton-text>
+                <ion-skeleton-text animated style={{ width: '30%' }}></ion-skeleton-text>
               </p>
             </ion-label>
           </ion-item>
@@ -233,10 +229,10 @@ export class SkeletonText {
                 <ion-skeleton-text animated style={{ width: '80%' }}></ion-skeleton-text>
               </h3>
               <p>
-                <ion-skeleton-text animated style={{ width: '60%' }} ></ion-skeleton-text>
+                <ion-skeleton-text animated style={{ width: '60%' }}></ion-skeleton-text>
               </p>
               <p>
-                <ion-skeleton-text animated style={{ width: '30%' }} ></ion-skeleton-text>
+                <ion-skeleton-text animated style={{ width: '30%' }}></ion-skeleton-text>
               </p>
             </ion-label>
           </ion-item>
@@ -249,16 +245,15 @@ export class SkeletonText {
                 <ion-skeleton-text animated style={{ width: '80%' }}></ion-skeleton-text>
               </h3>
               <p>
-                <ion-skeleton-text animated style={{ width: '60%' }} ></ion-skeleton-text>
+                <ion-skeleton-text animated style={{ width: '60%' }}></ion-skeleton-text>
               </p>
               <p>
-                <ion-skeleton-text animated style={{ width: '30%' }} ></ion-skeleton-text>
+                <ion-skeleton-text animated style={{ width: '30%' }}></ion-skeleton-text>
               </p>
             </ion-label>
           </ion-item>
-
         </ion-list>
-      </ion-content>
+      </ion-content>,
     ];
   }
 }

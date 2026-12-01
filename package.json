@@ -8,29 +8,36 @@
     "dist/"
   ],
   "scripts": {
-    "lint": "eslint src/ --ext .js,.ts,.jsx,.tsx",
-    "lint.fix": "npm run lint -- --fix",
     "build": "stencil build",
     "start": "stencil build --dev --watch --serve",
-    "test": "jest",
-    "test:watch": "jest --watch",
-    "test:coverage": "jest --coverage",
-    "generate": "stencil generate"
+    "generate": "stencil generate",
+    "lint": "npm run eslint && npm run prettier -- --check",
+    "lint:fix": "npm run eslint -- --fix && npm run prettier -- --write",
+    "eslint": "eslint --max-warnings 0",
+    "prettier": "prettier \"**/*.{ts,tsx}\" \"*.{js,mjs,cjs,mts}\"",
+    "test": "npm run test:unit",
+    "test:unit": "jest",
+    "test:unit:watch": "jest --watch",
+    "test:coverage": "jest --coverage"
+  },
+  "prettier": "@ionic/prettier-config",
+  "engines": {
+    "node": "^22.13.0 || >=24.0.0"
   },
   "dependencies": {
     "@ionic/core": "^9.0.0"
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.0",
+    "@ionic/eslint-config": "^0.5.0",
+    "@ionic/prettier-config": "^4.0.0",
     "@stencil/core": "^4.44.0",
     "@types/jest": "^30.0.0",
-    "@typescript-eslint/eslint-plugin": "^8.56.0",
-    "@typescript-eslint/parser": "^8.56.0",
     "eslint": "^10.8.1",
+    "globals": "^17.15.0",
     "jest": "^30.4.0",
     "jest-cli": "^30.0.0",
     "jest-stencil-runner": "^0.0.20",
-    "puppeteer": "^24.10.0",
+    "prettier": "^3.10.1",
     "typescript": "^6.0.3"
   }
 }

@@ -2,7 +2,7 @@ import { Component, h } from '@stencil/core';
 
 @Component({
   tag: 'component-select',
-  styleUrl: 'select.css'
+  styleUrl: 'select.css',
 })
 export class Select {
   render() {
@@ -64,7 +64,12 @@ export class Select {
             </ion-select>
           </ion-item>
           <ion-item>
-            <ion-select label="Mute Notifications" label-placement="stacked" placeholder="Action Sheet Interface" interface="action-sheet">
+            <ion-select
+              label="Mute Notifications"
+              label-placement="stacked"
+              placeholder="Action Sheet Interface"
+              interface="action-sheet"
+            >
               <ion-select-option value="mute_15">For 15 Minutes</ion-select-option>
               <ion-select-option value="mute_1">For 1 Hour</ion-select-option>
               <ion-select-option value="mute_23">For 24 Hours</ion-select-option>
@@ -72,8 +77,7 @@ export class Select {
             </ion-select>
           </ion-item>
         </ion-list>
-
-      </ion-content>
+      </ion-content>,
     ];
   }
 }

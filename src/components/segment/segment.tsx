@@ -1,10 +1,9 @@
-import { Component, h } from '@stencil/core';
-
 import { getMode } from '@ionic/core';
+import { Component, h } from '@stencil/core';
 
 @Component({
   tag: 'component-segment',
-  styleUrl: 'segment.css'
+  styleUrl: 'segment.css',
 })
 export class Segment {
   // In iOS the segment is in the first toolbar,
@@ -25,7 +24,7 @@ export class Segment {
         </ion-toolbar>,
         <ion-toolbar>
           <ion-title>Segment</ion-title>
-        </ion-toolbar>
+        </ion-toolbar>,
       ];
     }
 
@@ -41,21 +40,17 @@ export class Segment {
           <ion-segment-button value="all">All</ion-segment-button>
           <ion-segment-button value="favorites">Favorites</ion-segment-button>
         </ion-segment>
-      </ion-toolbar>
+      </ion-toolbar>,
     ];
   }
 
   render() {
     return [
-      <ion-header translucent={true}>
-        { this.renderToolbars() }
-      </ion-header>,
+      <ion-header translucent={true}>{this.renderToolbars()}</ion-header>,
 
       <ion-content fullscreen={true}>
         <ion-list-header>
-          <ion-label>
-            Colors
-          </ion-label>
+          <ion-label>Colors</ion-label>
         </ion-list-header>
 
         <div class="ion-padding-horizontal">
@@ -145,9 +140,7 @@ export class Segment {
         </div>
 
         <ion-list-header>
-          <ion-label>
-            Scrollable
-          </ion-label>
+          <ion-label>Scrollable</ion-label>
         </ion-list-header>
 
         <div class="ion-padding-horizontal">
@@ -199,7 +192,7 @@ export class Segment {
             </ion-segment-button>
           </ion-segment>
         </div>
-      </ion-content>
+      </ion-content>,
     ];
   }
 }

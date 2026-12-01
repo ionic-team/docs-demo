@@ -11,11 +11,6 @@
       "groupName": "stencil",
     },
     {
-      "matchPackageNames": ["puppeteer"],
-      // Stencil supports Puppeteer 21
-      "allowedVersions": "^21.0.0",
-    },
-    {
       "matchPackageNames": ["jest", "jest-cli", "@types/jest"],
       "groupName": "jest",
     },

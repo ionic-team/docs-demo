@@ -2,7 +2,7 @@ import { Component, h } from '@stencil/core';
 
 @Component({
   tag: 'component-avatar',
-  styleUrl: 'avatar.css'
+  styleUrl: 'avatar.css',
 })
 export class Avatar {
   render() {
@@ -18,18 +18,14 @@ export class Avatar {
 
       <ion-content fullscreen={true}>
         <ion-list-header>
-          <ion-label>
-            Default
-          </ion-label>
+          <ion-label>Default</ion-label>
         </ion-list-header>
         <ion-avatar class="ion-margin-start">
           <img src="/assets/avatar.svg" />
         </ion-avatar>
 
         <ion-list-header>
-          <ion-label>
-            Chip Avatar
-          </ion-label>
+          <ion-label>Chip Avatar</ion-label>
         </ion-list-header>
         <ion-chip class="ion-margin-start">
           <ion-avatar>
@@ -40,9 +36,7 @@ export class Avatar {
 
         <ion-list>
           <ion-list-header>
-            <ion-label>
-              Item Avatars
-            </ion-label>
+            <ion-label>Item Avatars</ion-label>
           </ion-list-header>
           <ion-item>
             <ion-avatar slot="start">
@@ -95,7 +89,7 @@ export class Avatar {
             </ion-label>
           </ion-item>
         </ion-list>
-      </ion-content>
+      </ion-content>,
     ];
   }
 }
