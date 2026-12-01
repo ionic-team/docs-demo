@@ -65,7 +65,9 @@ test.describe('Forms', () => {
     // The calendar opens on the current month and also renders the months either side of it.
     const today = new Date();
     await startDate
-      .locator(`button.calendar-day[data-year="${today.getFullYear()}"][data-month="${today.getMonth() + 1}"][data-day="15"]`)
+      .locator(
+        `button.calendar-day[data-year="${today.getFullYear()}"][data-month="${today.getMonth() + 1}"][data-day="15"]`,
+      )
       .click();
 
     const month = String(today.getMonth() + 1).padStart(2, '0');

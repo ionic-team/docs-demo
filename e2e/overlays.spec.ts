@@ -10,7 +10,13 @@ test.describe('Overlays', () => {
     const actionSheet = page.locator('ion-action-sheet');
     await expect(actionSheet).toBeVisible();
     await expect(actionSheet.locator('.action-sheet-title')).toHaveText('Albums');
-    await expect(actionSheet.getByRole('button')).toHaveText(['Delete', 'Share', 'Play (open modal)', 'Favorite', 'Cancel']);
+    await expect(actionSheet.getByRole('button')).toHaveText([
+      'Delete',
+      'Share',
+      'Play (open modal)',
+      'Favorite',
+      'Cancel',
+    ]);
 
     await actionSheet.getByRole('button', { name: 'Cancel' }).click();
     await expect(actionSheet).toHaveCount(0);
@@ -76,7 +82,11 @@ test.describe('Overlays', () => {
     const modal = page.locator('ion-modal');
     await expect(modal).toHaveClass(/modal-sheet/);
     await expect
-      .poll(() => modal.evaluate((el) => (el as HTMLElement & { getCurrentBreakpoint: () => Promise<number> }).getCurrentBreakpoint()))
+      .poll(() =>
+        modal.evaluate((el) =>
+          (el as HTMLElement & { getCurrentBreakpoint: () => Promise<number> }).getCurrentBreakpoint(),
+        ),
+      )
       .toBe(0.2);
   });
 

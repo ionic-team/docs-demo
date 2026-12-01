@@ -6,7 +6,8 @@ test.describe('Lists', () => {
   test('tapping an accordion header expands it and collapses the open one', async ({ page }) => {
     await page.goto('/component/accordion');
     // The demo sets each accordion's value as a property, so find them by their header text.
-    const accordion = (name: string) => page.locator('ion-accordion').filter({ has: page.getByText(name, { exact: true }) });
+    const accordion = (name: string) =>
+      page.locator('ion-accordion').filter({ has: page.getByText(name, { exact: true }) });
     const header = (name: string) => accordion(name).locator('ion-item').first();
 
     await header('Colors').click();
